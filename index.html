@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Renz Rap Auto Supply</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .login-container {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 450px;
+      width: 100%;
+      animation: slideUp 0.5s;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .logo h1 {
+      color: #667eea;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .logo p {
+      color: #666;
+      font-size: 14px;
+    }
+    .logo-image {
+  width: 250px;  /* Change this */
+  height: 250px; /* Change this */
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #555;
+    }
+
+    .input-group input,
+    .input-group select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.3s;
+      font-family: inherit;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .password-toggle {
+      position: relative;
+    }
+
+    .password-toggle button {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #667eea;
+      font-size: 14px;
+      padding: 5px 10px;
+      font-weight: 600;
+    }
+
+    .password-toggle button:hover {
+      color: #5568d3;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .checkbox-group input {
+      width: auto;
+      cursor: pointer;
+    }
+
+    .checkbox-group label {
+      font-size: 14px;
+      color: #666;
+      cursor: pointer;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .checkbox-group input {
+      width: auto;
+      cursor: pointer;
+    }
+
+    .checkbox-group label {
+      font-size: 14px;
+      color: #666;
+      cursor: pointer;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-bottom: 15px;
+    }
+
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: #f1f1f1;
+      color: #666;
+    }
+
+    .btn-secondary:hover {
+      background: #e0e0e0;
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .message.success {
+      background: #d4edda;
+      color: #155724;
+      display: block;
+    }
+
+    .message.error {
+      background: #f8d7da;
+      color: #721c24;
+      display: block;
+    }
+
+    .divider {
+      text-align: center;
+      margin: 20px 0;
+      color: #999;
+      font-size: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .login-container {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="logo">
+      <img src="assets/logo.png" alt="Renz Rap Auto Supply Logo" class="logo-image">
+      <h1>RENZ RAP AUTO SUPPLY</h1>
+      <p>Login to your account</p>
+    </div>
+
+    <form id="loginForm" novalidate>
+      <div class="input-group">
+        <label for="loginEmail">Email Address: *</label>
+        <input type="email" id="loginEmail" name="loginEmail" placeholder="your@email.com" required>
+      </div>
+
+      <div class="input-group">
+        <label for="loginPassword">Password: *</label>
+        <div class="password-toggle">
+          <input type="password" id="loginPassword" name="loginPassword" minlength="6" placeholder="Enter password" required>
+          <button type="button" onclick="togglePassword()">Show</button>
+        </div>
+      </div>
+
+      <input type="hidden" name="loginTime" id="loginTime">
+      <input type="hidden" name="loginIP" value="192.168.1.1">
+
+      <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+
+    <div class="message" id="loginMessage"></div>
+
+    <div class="divider">Don't have an account?</div>
+
+    <button class="btn btn-secondary" onclick="window.location.href='registration.html'">Create Account</button>
+  </div>
+
+  <script type="module">
+    import { db } from "./firebase-config.js";
+    import { collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    function showMessage(element, text, type) {
+      element.textContent = text;
+      element.className = 'message ' + type;
+      setTimeout(() => {
+        element.className = 'message';
+      }, 5000);
+    }
+
+    window.togglePassword = function() {
+      const passwordField = document.getElementById('loginPassword');
+      const button = event.target;
+      if (passwordField.type === 'password') {
+        passwordField.type = 'text';
+        button.textContent = 'Hide';
+      } else {
+        passwordField.type = 'password';
+        button.textContent = 'Show';
+      }
+    };
+
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const message = document.getElementById('loginMessage');
+      const form = e.target;
+
+      form.loginTime.value = new Date().toISOString();
+
+      if (!form.loginEmail.value.includes('@')) {
+        showMessage(message, 'Please enter a valid email.', 'error');
+        return;
+      }
+      if (form.loginPassword.value.length < 6) {
+        showMessage(message, 'Password must be at least 6 characters.', 'error');
+        return;
+      }
+
+      showMessage(message, 'Logging in...', 'success');
+
+      try {
+        // Check if user exists in registrations
+        const registrationsRef = collection(db, "registrations");
+        const q = query(registrationsRef, where("email", "==", form.loginEmail.value));
+        const querySnapshot = await getDocs(q);
+
+        if (querySnapshot.empty) {
+          showMessage(message, '❌ Account not found. Please register first.', 'error');
+          return;
+        }
+
+        // Verify password
+        let userFound = false;
+        let userData = null;
+        querySnapshot.forEach(doc => {
+          const data = doc.data();
+          if (data.password === form.loginPassword.value) {
+            userFound = true;
+            userData = { id: doc.id, ...data };
+          }
+        });
+
+        if (!userFound) {
+          showMessage(message, '❌ Incorrect password. Please try again.', 'error');
+          return;
+        }
+
+        // Save login record
+        const loginData = {
+          email: form.loginEmail.value,
+          loginTime: form.loginTime.value,
+          ipAddress: form.loginIP.value
+        };
+
+        await addDoc(collection(db, "logins"), loginData);
+
+        // Store user session (session storage only)
+        sessionStorage.setItem('currentUser', JSON.stringify(userData));
+
+        showMessage(message, 'Login successful! Redirecting...', 'success');
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 1500);
+
+      } catch (error) {
+        showMessage(message, 'Error: ' + error.message, 'error');
+      }
+    });
+  </script>
+</body>
+</html>
